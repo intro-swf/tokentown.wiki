@@ -2,7 +2,7 @@
 ### Open Tokens
 
 A token is considered **open** if either of the following is true:
-* It is a **ScopeGetToken** or **ScopeSetToken**, but its `.scope` is `null` &mdash; i.e., it has not been **bound** to a scope
+* It is a **ScopeGetToken** or **ScopeSetToken**, but its `.scope` is `null` (i.e. it has not been **bound** to a scope)
 * It relies on one or more tokens that are themselves **open** in order to evaluate
 
 ### Call Token Targets
