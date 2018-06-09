@@ -5,19 +5,54 @@
 
 There are a number of **optional** members that can be defined on `op.evaluator`:
 
-### `op.evaluator.doesNotBlock`
-If this member is present it must be set to `true`. This is a guarantee that the evaluator will never return a `Promise`, only a direct value. (If an evaluator makes this guarantee and then *does* return a `Promise`, the resulting behavior is undefined.)
-
 ### `op.evaluator.blocksForever`
 If this member is present it must be set to `true`. This is a guarantee that **if** the evaluator returns a `Promise`, that `Promise` is guaranteed to **never resolve**.
+
+### `op.evaluator.doesNotBlock`
+If this member is present it must be set to `true`. This is a guarantee that the evaluator will never return a `Promise`, only a direct value.
+
+If an evaluator makes this guarantee and then *does* return a `Promise`, the resulting behavior is undefined.
+
+Note that is technically *not* contradictory for `.blocksForever` and `.doesNotBlock` to both be set, since `.blocksForever` does not *require* blocking to occur &mdash; it only specifies what happens if it does.
 
 ### `op.evaluator.doesNotModify`
 If this member is present it must be set to `true`. This is a guarantee that the evaluator's operation is "read-only": it does not change any kind of internal state, it does not send output or make HTTP requests or play a sound or have any kind of other side-effects.
 
 ### `op.evaluator.isDeterministic`
-If this member is present it must be set to `true`. This is a guarantee that the evaluator's return value will always be the same if it is given the same set of input values, and has no "hidden state". Here the definition of **same value** is according to `Object.is(a, b)` equality rules.
+If this member is present it must be set to `true`. This is a guarantee that the evaluator's return value will always be the same if it is given the same set of input values. Here the definition of **same value** is according to `Object.is(a, b)` equality rules.
 
 **Note:** It is acceptable for a deterministic evaluator called with the same input values to sometimes return a value and sometimes return a `Promise` that resolves to that same value (providing it is not also marked `.doNotBlock`, of course).
 
 ### `op.evaluator.lazy`
-If this member is present it must be a function that provides equivalent functionality to `op.evaluator`, except that instead of taking the entire set of values from its subops as arguments, it receives those values one-at-a-time through a special interface.
+If this member is present it must be a function that provides equivalent functionality to `op.evaluator` (and must honor the same settings mentioned above such as `.doNotBlock`), except that instead of taking the entire set of values from its subops as arguments, it receives those values one-at-a-time across multiple calls with a single argument: a special object called the **lazifier** (see below). One lazifier object will be consistently re-used over the lifetime of one lazy evaluation.
+
+The `.lazy()` alternative will be consulted if and only if:
+* it is defined
+* `op` has **at least two** subops (i.e. `op.length >= 2`)
+* `op` has **at least one** subop where **at least one** of the following is true:
+  * `!subop.evaluator.doesNotBlock`
+  * `!subop.evaluator.doesNotModify`
+  * `!subop.evaluator.isDeterministic`
+...or, in JavaScript terms:
+```
+   'lazy' in op.evaluator
+&& op.length >= 2
+&& [].some.call(op, subop =>
+                   !subop.evaluator.doesNotBlock
+                || !subop.evaluator.isDeterministic
+                || !subop.evaluator.doesNotModify)
+```
+
+It is necessary, therefore, to always provide a fully-working `evaluator` function, and not just a dummy function with the only real implementation in `evaluator.lazy`.
+
+#### `lazifier.i`
+The index of the subop to be most recently evaluated, `op[0 <= lazifier.i < op.length]`. The first time a lazy evaluator is called, `lazifier.i` will always be zero. When the lazy evaluator returns (and if it returns a `Promise`, after that has been resolved) the value of `lazifier.next_i` will be consulted. If `lazifier.next_i >= lazifier.stop_i`, the returned/resolved value from the lazy evaluator will become the final result of the lazy evaluation. Otherwise, subop `op[lazifier.next_i]` will be evaluated, then the lazifier object will be updated to reflect this new evaluation, and the lazy evaluator is called on it again.
+
+#### `lazifier.next_i`
+The index of the next subop to be evaluated after this one. By default this will be `lazifier.i + 1`, but a lazy evaluator can modify this to **short-circuit** (skip over without evaluating) some of its subops &mdash; or even to loop back and re-evaluate an earlier subop.
+
+#### `lazifier.stop_i`
+This is the same as `op.length`, the total number of subops involved. It is consulted when determining if all relevant subops have been processed, i.e. when `lazifier.next_i >= lazifier.stop_i`.
+
+#### `lazifier.value`
+The evaluated result of subop `op[lazifier.i]`.
