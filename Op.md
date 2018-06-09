@@ -33,7 +33,9 @@ The `.lazy()` alternative will be consulted if and only if:
   * `!subop.evaluator.doesNotBlock`
   * `!subop.evaluator.doesNotModify`
   * `!subop.evaluator.isDeterministic`
+
 ...or, in JavaScript terms:
+
 ```
    'lazy' in op.evaluator
 && op.length >= 2
