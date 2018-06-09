@@ -58,3 +58,40 @@ This is the same as `op.length`, the total number of subops involved. It is cons
 
 #### `lazifier.value`
 The evaluated result of subop `op[lazifier.i]`.
+
+## `op.doesNotModify`
+A read-only property. Will be `true` if and only if the evaluator and every subop is marked as non-modifying.
+
+In JavaScript terms:
+
+```
+op.doesNotModify === !!op.evaluator.doesNotModify && [].every.call(op, subop => subop.doesNotModify)
+```
+
+## `op.doesNotBlock`
+A read-only property. Will be `true` if and only if the evaluator and every subop is marked as non-blocking.
+
+In JavaScript terms:
+
+```
+op.doesNotBlock === !!op.evaluator.doesNotBlock && [].every.call(op, subop => subop.doesNotBlock)
+```
+
+## `op.doesNotBlockTemporarily`
+A read-only property. Will be `true` if and only if the `op`'s evaluator is marked as **either non-blocking or forever-blocking**, and the same holds true recursively for every subop.
+
+In JavaScript terms:
+
+```
+op.doesNotBlockTemporarily === (!!op.evaluator.doesNotBlock || !!op.evaluator.blocksForever)
+                               && [].every.call(op, subop => subop.doesNotBlockTemporarily)
+```
+
+## `op.isDeterministic`
+A read-only property. Will be `true` if and only if the evaluator and every subop is marked as deterministic.
+
+In JavaScript terms:
+
+```
+op.isDeterministic === !!op.evaluator.isDeterministic && [].every.call(op, subop => subop.isDeterministic)
+```
