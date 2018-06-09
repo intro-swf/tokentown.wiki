@@ -85,8 +85,10 @@ A read-only property. Will be `true` if and only if the `op`'s evaluator is mark
 In JavaScript terms:
 
 ```
-op.doesNotBlockTemporarily === (!!op.evaluator.doesNotBlock || !!op.evaluator.blocksForever)
-                               && [].every.call(op, subop => subop.doesNotBlockTemporarily)
+op.doesNotBlockTemporarily === (!!op.evaluator.doesNotBlock
+                                 || !!op.evaluator.blocksForever)
+                               && [].every.call(op,
+                                 subop => subop.doesNotBlockTemporarily)
 ```
 
 ## `op.isDeterministic`
@@ -95,5 +97,6 @@ A read-only property. Will be `true` if and only if the evaluator and every subo
 In JavaScript terms:
 
 ```
-op.isDeterministic === !!op.evaluator.isDeterministic && [].every.call(op, subop => subop.isDeterministic)
+op.isDeterministic === !!op.evaluator.isDeterministic
+                       && [].every.call(op, subop => subop.isDeterministic)
 ```
