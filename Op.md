@@ -6,7 +6,7 @@
 There are a number of **optional** members that can be defined on `op.evaluator`:
 
 ### `op.evaluator.doesNotBlock`
-If this value is present it must be set to `true`. This is a guarantee that the evaluator will never return a `Promise`. If an evaluator makes this guarantee and then *does* return a `Promise`, the resulting behavior is undefined.
+If this value is present it must be set to `true`. This is a guarantee that the evaluator will never return a `Promise`, only a direct value. (If an evaluator makes this guarantee and then *does* return a `Promise`, the resulting behavior is undefined.)
 
 ### `op.evaluator.doesNotModify`
 If this value is present it must be set to `true`. This is a guarantee that the evaluator's operation is "read-only": it does not change any kind of internal state, it does not send output or make HTTP requests or play a sound or have any kind of other side-effects.
