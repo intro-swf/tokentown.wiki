@@ -1,4 +1,16 @@
 
+### Lazy Evaluation
+
+A `CallToken` can support **lazy evaluation** by providing a `.lazy()` method that takes one parameter: a `LazyEvaluator` object. This method may be called several times for a single expression, each time with the same evaluator object. The lazy method is only consulted if there are two or more subexpression tokens involved, and it **may** also not be consulted if it is determined that none of the subexpression tokens have side-effects.
+
+The members of a lazy evaluator are as follows:
+
+`.i`: The index of the subexpression token starting from 0. Read-only.
+`.value`: The value of the last subexpression to be evaluated. Read-only.
+`.next_i`: The next index to attempt to read after this. Initially will be `i+1`, but the evaluator may modify it.
+`.stop_i`: The total number of subexpressions. Must be at least 2.
+`.func`: Initially the equivalent of `callToken.lazy.bind(callToken)`. May be overridden.
+
 ### Open Tokens
 
 A token is considered **open** if either of the following is true:
