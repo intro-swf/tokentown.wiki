@@ -28,11 +28,11 @@ If this member is present it must be a function that provides equivalent functio
 
 The `.lazy()` alternative will be consulted if and only if:
 * it is defined
-* `op` has **at least two** subops (i.e. `op.length >= 2`)
-* `op` has **at least one** subop where **at least one** of the following is true:
-  * `!subop.evaluator.doesNotBlock`
-  * `!subop.evaluator.doesNotModify`
-  * `!subop.evaluator.isDeterministic`
+* `op` has **at least two** subops
+* `op` has **at least one** subop which does **not** make all 3 of the following guarantees:
+  * it does not block
+  * it does not change state/have side-effects
+  * it is deterministic
 
 ...or, in JavaScript terms:
 
