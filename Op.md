@@ -24,7 +24,7 @@ If this member is present it must be set to `true`. This is a guarantee that the
 **Note:** It is acceptable for a deterministic evaluator called with the same input values to sometimes return a value and sometimes return a `Promise` that resolves to that same value (providing it is not also marked `.doNotBlock`, of course).
 
 ### `op.evaluator.lazy`
-If this member is present it must be a function that provides equivalent functionality to `op.evaluator` (and must honor the same settings mentioned above such as `.doNotBlock`), except that instead of taking the entire set of values from its subops as arguments, it receives those values one-at-a-time across multiple calls with a single argument: a special object called the **lazifier** (see below). One lazifier object will be consistently re-used over the lifetime of one lazy evaluation.
+If this member is present it must be a function that provides equivalent functionality to `op.evaluator` (and must equally honor settings such as `op.evaluator.doesNotBlock`), except that instead of taking the entire set of values from its subops as arguments, it receives those values one-at-a-time across multiple calls with a single argument: a special object called the **lazifier** (see below). One lazifier object will be consistently re-used over the lifetime of one lazy evaluation.
 
 The `.lazy()` alternative will be consulted if and only if:
 * it is defined
