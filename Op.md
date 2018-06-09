@@ -65,7 +65,8 @@ A read-only property. Will be `true` if and only if the evaluator and every subo
 In JavaScript terms:
 
 ```
-op.doesNotModify === !!op.evaluator.doesNotModify && [].every.call(op, subop => subop.doesNotModify)
+op.doesNotModify === !!op.evaluator.doesNotModify
+                     && [].every.call(op, subop => subop.doesNotModify)
 ```
 
 ## `op.doesNotBlock`
@@ -74,7 +75,8 @@ A read-only property. Will be `true` if and only if the evaluator and every subo
 In JavaScript terms:
 
 ```
-op.doesNotBlock === !!op.evaluator.doesNotBlock && [].every.call(op, subop => subop.doesNotBlock)
+op.doesNotBlock === !!op.evaluator.doesNotBlock
+                    && [].every.call(op, subop => subop.doesNotBlock)
 ```
 
 ## `op.doesNotBlockTemporarily`
