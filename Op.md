@@ -12,7 +12,7 @@ If this value is present it must be set to `true`. This is a guarantee that the 
 If this value is present it must be set to `true`. This is a guarantee that the evaluator's operation is "read-only": it does not change any kind of internal state, it does not send output or make HTTP requests or play a sound or have any kind of other side-effects.
 
 ### `op.evaluator.isDeterministic`
-If this value is present it must be set to `true`. This is a guarantee that the evaluator's return value will always be the same if it is given the same set of input values. Here the definition of **same value** is according to `Object.is(a, b)` equality rules.
+If this value is present it must be set to `true`. This is a guarantee that the evaluator's return value will always be the same if it is given the same set of input values, and has no "hidden state". Here the definition of **same value** is according to `Object.is(a, b)` equality rules.
 
 Note: It is acceptable for a deterministic evaluator called with the same input values to sometimes return a value and sometimes return a `Promise` that resolves to that same value (unless it is also marked `.doNotBlock`, of course).
 
