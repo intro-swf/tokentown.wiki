@@ -104,7 +104,9 @@ op.isDeterministic === !!op.evaluator.isDeterministic
 ```
 
 ## `op.comma()`
-`op.comma(op [, op, ...])` or `op.comma(op_array)` produces a new op that evaluates this op and then the list of other ops in turn, and evaluates to the final value of the last op. Note that there may be optimizations to produce the simplest output with equivalent operation, such as merging blocks instead of nesting them, or the elimination of deterministic non-blocking ops without side-effects if they are not the final op in the chain.
+`op.comma(op [, op, ...])` or `op.comma(op_array)` produces a new op that evaluates this op and then the list of other ops in turn, and evaluates to the final value of the last op.
+
+Note that there **may** be optimizations to produce the simplest output with equivalent operation, such as merging comma-blocks instead of nesting them, or the elimination of deterministic non-blocking ops without side-effects if they are not the final op in the comma-block. No such optimizations are *required*, however &mdash; this is considered an implementation detail.
 
 ## `op.switch_full()`
 `op.switch_full(case_array)` (where `case_array` is an array of `[case_or_default, case_handler_op]` pair arrays) produces an op that:
