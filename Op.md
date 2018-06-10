@@ -1,4 +1,6 @@
 
+# Instance Members
+
 ## `op.evaluator`
 
 `op.evaluator` must be defined, and is always a function. It takes the same number of arguments as the number of subops in `op`, and the values that it is called with are the evaluated results of those subops. The return value of the evaluator may be a literal value or a `Promise`, unless the evaluator has its `.doNotBlock` flag set (see below).
@@ -100,3 +102,18 @@ In JavaScript terms:
 op.isDeterministic === !!op.evaluator.isDeterministic
                        && [].every.call(op, subop => subop.isDeterministic)
 ```
+
+## `op.comma()`
+`op.comma(op [, op, ...])` or `op.comma(op_array)` produces a new op that evaluates this op and then the list of other ops in turn, and evaluates to the final value of the last op. Note that there may be optimizations to produce the simplest output with equivalent operation, such as merging blocks instead of nesting them, or the elimination of deterministic non-blocking ops without side-effects if they are not the final op in the chain.
+
+## `op.switch()`
+`op.switch(case_array)` (where `case_array` is an array of `[case_or_default, case_handler_op]` pair arrays) produces an op that:
+* evaluates `op`
+* for each entry pair in the `case_array`:
+  * if the first entry in the pair (`case_or_default`) is an op that evaluates to a value that is `===` equivalent to the value for `op`:
+    * evaluate the second entry (`case_handler_op`) for this case, and every subsequent case in `case_array`
+    * produce the final value: `undefined`
+* if no matching cases were found, go through the `case_array` again:
+  * if the first entry in the pair (`case_or_default`) is the string `'default'`:
+    * evaluate the second entry (`case_handler_op`) for this case, and every subsequent case in `case_array`
+* produce the final value: `undefined`
