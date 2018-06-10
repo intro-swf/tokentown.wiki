@@ -56,7 +56,7 @@ The index of the subop to be most recently evaluated, `op[0 <= lazifier.i < op.l
 The index of the next subop to be evaluated after this one. By default this will be `lazifier.i + 1`, but a lazy evaluator can modify this to **short-circuit** (skip over without evaluating) some of its subops &mdash; or even to loop back and re-evaluate an earlier subop.
 
 #### `lazifier.stop_i`
-This is the same as `op.length`, the total number of subops involved. It is consulted when determining if all relevant subops have been processed, i.e. when `lazifier.next_i >= lazifier.stop_i`.
+This is the same as `op.length`, the total number of subops involved. It is consulted when determining if all relevant subops have been processed and evaluation is over, i.e. when `lazifier.next_i >= lazifier.stop_i`.
 
 #### `lazifier.value`
 The evaluated result of subop `op[lazifier.i]`.
