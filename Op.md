@@ -117,3 +117,13 @@ op.isDeterministic === !!op.evaluator.isDeterministic
   * if the first entry in the pair (`case_or_default`) is the string `'default'`:
     * evaluate the second entry (`case_handler_op`) for this case, and every subsequent case in `case_array`
 * produce the final value: `undefined`
+
+## `op.then()`
+`op.then(then_op [, else_op])` produces a **conditional** op that first evaluates `op`. If the value is logically true, `then_op` is evaluated and the result of that is the final result. If the value is logically false, `else_op` if evaluated and the final result of that is used -- or, if `else_op` was not specified, the final result value is `undefined`.
+
+## `op.else()`
+`op.else(else_op)` is only valid if `op` is a not only a **conditional** op (for example, the result of `op.then()`) but an **open-else** conditional op. An open-else conditional is defined recursively as one where either of the following is true:
+* `else_op` was unspecified, or:
+* `else_op` is an open-else conditional.
+
+The result is a new conditional op that is a copy of `op`, except that the final unspecified `else_op` in the chain has now been specified.
