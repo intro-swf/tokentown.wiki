@@ -1,6 +1,16 @@
 
 # Instance Members
 
+## `op.unexpanded`
+
+`op.unexpanded` must be either:
+- a read-only plain object where each key is the name of a macro op that this op relies on to evaluate, and each value is `true`
+- `null` if no such macros exist
+
+## `op.expand()`
+
+`op.expand(macros)` takes a set of macro handlers and returns either a new copy of `op` where all MacroOps Have been expanded to full Ops, or if no such substitutions were possible, returns `op` itself. `macros` should be a plain object `{macroName: macroHandler, macroName2: macroHandler2, ...}` where each macro handler is a function that takes a JSON representation of a macro and returns an Op for it.
+
 ## `op.evaluator`
 
 `op.evaluator` must be defined, and is always a function. It takes the same number of arguments as the number of subops in `op`, and the values that it is called with are the evaluated results of those subops. The return value of the evaluator may be a literal value or a `Promise`, unless the evaluator has its `.doNotBlock` flag set (see below).
