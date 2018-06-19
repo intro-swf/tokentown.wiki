@@ -1,4 +1,10 @@
 
+# Names
+
+Valid scope member names must not contain whitespace or any of the following characters: `.,[](){}<>=!+-*/%^&|'"~\;?:`
+
+# Members
+
 ## `scope.parentScope`
 The **Scope** that spawned this one, or `null` if this is a root.
 
