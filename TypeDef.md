@@ -1,4 +1,6 @@
 
+# Static
+
 ## `TypeDef.ANY`
 Describes any JavaScript value.
 
@@ -41,3 +43,8 @@ Describes a value `v` where `typeof v === 'string'`.
 
 ## `TypeDef.BOOLEAN`
 Describes a value `v` where `typeof v === 'boolean'`.
+
+# Constructor
+
+## `new TypeDef.Match()`
+`new TypeDef.Match(regex)` creates a new **TypeDef** that describes a value that matches the given regular expression as a string.
