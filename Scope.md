@@ -2,6 +2,7 @@
 # Names
 
 Valid scope member names must not contain whitespace or any of the following characters:
+
 `.,[](){}<>=!+-*/%^&|'"~\;?:`
 
 # Members
