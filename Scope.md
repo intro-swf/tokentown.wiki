@@ -25,3 +25,5 @@ If no member was found, then:
 
 ## `scope.getHiddenMembers()`
 If this scope has defined any members with the same name as a member defined in one of the scope's ancestors, this method will return a plain object where each key is the name of one of these members and each corresponding value is the **Scope** object that defined the member that has been hidden.
+
+If there were no such members, `null` is returned.
