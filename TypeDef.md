@@ -19,7 +19,7 @@ Describes a value `v` where:
 
 ```
 (
-  (typeof v === 'number' && v === v|0)
+  Number.isSafeInteger(v)
   ||
   (typeof v === 'object'&& v !== null
    && typeof v.hi === 'number' && typeof v.lo === 'number'
