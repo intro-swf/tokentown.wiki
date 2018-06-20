@@ -27,6 +27,7 @@ A name token is made up of characters that must **not** be:
 - whitespace
 - any of the characters used in any of the Symbol Tokens, above
 - `'` or `"`
+- `#`
 
 In addition, the first character of a name token cannot be one of the decimal digits `0`-`9`.
 
@@ -40,7 +41,7 @@ If a name token is followed immediately (i.e. no whitespace) by a string literal
 
 All JavaScript number literals (or more correctly, all strict-mode ECMAScript 2015 number literals) are valid for Blotto as well. This includes exponentiation with the `e`/`E` suffix and hexadecimal/binary/octal with the `0x`/`0b`/`0o` prefixes. (TODO: support wasm-style hex fractions and `p`/`P` suffix?)
 
-Usually number literals are interpreted as a call to a function called `*1` where the single parameter is the literal itself, as a string. However, if a number literal is followed immediately (i.e. with no whitespace in between) by a word token that does not contain any decimal digits, the function name is the concatenation of `*1` and the suffix word, and the number literal is passed as a string. For example, `0x100000000LL` is interpreted as a call to a function called `*1LL` with one parameter, the string `'0x100000000'`.
+Usually number literals are interpreted as a call to a function called `#` where the single parameter is the literal itself, as a string. However, if a number literal is followed immediately (i.e. with no whitespace in between) by a word token that does not contain any decimal digits, the function name is the concatenation of `#` and the suffix word, and the number literal is passed as a string. For example, `0x100000000LL` is interpreted as a call to a function called `*#LL` with one parameter, the string `'0x100000000'`.
 
 ## Generic Token Handling
 
