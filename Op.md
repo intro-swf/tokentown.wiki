@@ -21,7 +21,7 @@ If the final character is exclamation mark `!` then this expands to a function c
 
 ### Blocks
 
-A **block** can be represented in JSON by an array in which the first element is itself an array, or the array has a length of zero (for an empty block/no-op).
+A **block** can be represented in JSON by an array in which the first element is itself an array, or the array has a length of zero (i.e. an empty block/no-op).
 
 An alternative is to use the semicolon `;` to join several Ops into a single Blotto snippet. So for example:
 
