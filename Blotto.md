@@ -2,6 +2,6 @@ Blotto is a simple expression language. It has no built-in control structures an
 
 A valid Blotto snippet **must always contain at least one `(` open parenthesis**. The simplest way to ensure this is to always start with `(` and end with `)`.
 
-# Placeholders
+## Placeholders
 
 In Blotto the at-symbol `@` is used as a **placeholder** for a value that is to be defined separately from the snippet and dropped in later.
