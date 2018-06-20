@@ -1,7 +1,11 @@
 
 ## JSON Form
 
-The generic JSON form of an **Op** is an array containing one string, a [[Blotto]] expression snippet:
+The JSON form of an Op is always an array.
+
+### Blotto Snippet
+
+In the most common form, the Op array's first element is a string containing a valid [[Blotto]] expression snippet:
 
 ```
 ["func(1, 2, 3)"]
