@@ -23,7 +23,7 @@ If the final character is exclamation mark `!` then this expands to a function c
 
 A **block** can be represented in JSON by an array in which the first element is itself an array, or the array has a length of zero (i.e. an empty block/no-op).
 
-An alternative is to use the semicolon `;` to join several Ops into a single Blotto snippet. So for example:
+An alternative is to use the Blotto semicolon `;` to join several snippets into one. So for example:
 
 ```
 ["funcA(1,2,3); funcB(4,5,6)"]
