@@ -1,4 +1,30 @@
 
+## JSON Form
+
+The generic JSON form of an **Op** is an array containing one string, a [[Blotto]] expression snippet:
+
+```
+["(1 + 3)"]
+```
+
+Any placeholders in the snippet are matched up to further elements in the array. For example:
+
+```
+["func(@, @, @)", 1, 2, 3]
+```
+
+...is equivalent to:
+
+```
+["func(1, 2, 3)"]
+```
+
+If the final character is exclamation mark `!` then this expands to a function call that uses all available values. So a third equivalent to the above would be:
+
+```
+["func!", 1, 2, 3]
+```
+
 ## Instance Members
 
 ### `op.unexpanded`
