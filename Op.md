@@ -19,6 +19,20 @@ If the final character is exclamation mark `!` then this expands to a function c
 ["func!", 1, 2, 3]
 ```
 
+### Blocks
+
+A **block** can be represented in JSON by an array in which the first element is itself an array, or the array has a length of zero.
+
+An alternative is to use the semicolon `;` in a Blotto snippet. So for example:
+
+```
+[["funcA(1,2,3)"], ["funcB(4,5,6)"]]
+```
+...is equivalent to:
+```
+["funcA(1,2,3); funcB(4,5,6)"]
+```
+
 ## Instance Members
 
 ### `op.unexpanded`
