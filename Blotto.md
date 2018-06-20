@@ -21,21 +21,21 @@ The following are all the symbol tokens currently supported by Blotto:
 1. `<<=` `>>=` `>>>=` `|=` `&=` `^=`
 1. `--` `++`
 
-## Name Tokens
+## Word Tokens
 
-A name token is made up of characters that must **not** be:
+A word token is a sequence of characters that must **not** be:
 - whitespace
 - any of the characters used in any of the Symbol Tokens, above
 - `'` or `"`
 - `#`
 
-In addition, the first character of a name token cannot be one of the decimal digits `0`-`9`.
+In addition, the first character of a word token cannot be one of the decimal digits `0`-`9`.
 
 ## String Literal Tokens
 
 In Blotto, a string literal must **always** be be enclosed in `'`single quotes`'`, never double quotes. Single quotes/apostrophes can be included in the text by using two in a row `''`. Otherwise, there are no invalid characters inside a Blotto string literal, including newline characters and null characters. There is **no backslash escaping**, nor any other kind.
 
-If a name token is followed immediately (i.e. no whitespace) by a string literal, then this is interpreted internally as a function call where the function name is the given name token followed by two single quotes `''`. For example, `L'hello'` is transformed to a function call to a function named `L''` with one parameter, `'hello'`.
+If a word token is followed immediately (i.e. with no whitespace in between) by a string literal, then this is interpreted internally as a function call where the function name is the given word followed by two single quotes `''`. For example, `L'hello'` is transformed to a function call to a function named `L''` with one parameter, `'hello'`.
 
 ## Number Literal Tokens
 
@@ -46,10 +46,10 @@ Usually number literals are interpreted as a call to a function called `#` where
 ## Generic Token Handling
 
 At the beginning of a new expression/sub-expression:
-- If it is a string literal, number literal or name token, this forms a complete sub-expression.
+- If it is a string literal, number literal or word token, this forms a complete sub-expression.
 
 After a complete sub-expression:
-- If it is a symbol token (for which there is no Special Token Handling defined below) or a name token, it is taken to be a binop that must be followed by another sub-expression for the right-hand side. For example, `a contains b` is the equivalent of `contains(a, b)`.
+- If it is a symbol token (for which there is no Special Token Handling defined below) or a word token, it is taken to be a binop that must be followed by another sub-expression for the right-hand side. For example, `a contains b` is the equivalent of `contains(a, b)`.
 
 ## Special Token Handling
 
