@@ -20,7 +20,7 @@ A long snippet can be broken up into two or more strings by ending each piece of
          "into several chunks.'"]
 ```
 
-Note that the formfeed character can still be embedded inside a terminated string, e.g. `["formfeed='\f'"]` &mdash; it only has special meaning when it's the final character in a snippet string.
+The formfeed character can still be embedded inside a terminated string though, like `["formfeed='\f'"]` &mdash; it only has special meaning when it's the final character in a snippet string.
 
 The at symbol `@` can be used as a placeholder for values that are supplied as array elements after the Blotto snippet. For example:
 
