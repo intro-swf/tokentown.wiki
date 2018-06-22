@@ -37,3 +37,15 @@ If `!` is used as a value suffix in the snippet, then this is expanded to a func
 ```
 
 ...is equivalent to `["myfunc(@, @, @)", 1, 2, 3]`.
+
+Similarly, a Blotto tract that contains a single `!` character:
+
+```
+["tract = {!}", 1, 2, 3]
+```
+
+...is expanded to include all the placeholder values, in this equivalent to:
+
+```
+["tract = {@, @, @}", 1, 2, 3]
+```
