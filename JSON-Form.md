@@ -20,4 +20,4 @@ A long snippet can be broken up into two or more strings by ending each piece of
          "into several chunks.'"]
 ```
 
-Note that the formfeed character can still be embedded inside a terminated string, e.g. `["formfeed='\f'"]` &mdash; it is only when it's used as the final character in a snippet string that it has any special meaning.
+Note that the formfeed character can still be embedded inside a terminated string, e.g. `["formfeed='\f'"]` &mdash; it only has special meaning when it's the final character in a snippet string.
