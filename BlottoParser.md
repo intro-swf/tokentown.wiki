@@ -25,7 +25,7 @@ Blotto's idea of a **name** is a sequence of characters where all of the charact
 
 ### Number Literals
 
-Blotto supports the same number literals that are valid in JavaScript &mdash; or more precisely, ECMAScript 2015 with `'use strict'` mode on. This includes exponentiation with the `e`/`E` suffix, and hexadecimal/binary/octal with the `0x`/`0b`/`0o` prefixes, but does *not* include octal with a single `0` prefix. *(TODO: support C99-style hex fractions and `p`/`P` binary exponentiation?)*
+Blotto supports the same kinds of number literals that JavaScript does &mdash; or more precisely, that ECMAScript 2015 in `'use strict'` mode does. This includes exponentiation with the `e`/`E` suffix, and hexadecimal/binary/octal with the `0x`/`0b`/`0o` prefixes, but does *not* include octal with a single `0` prefix. *(TODO: support C99-style hex fractions and `p`/`P` binary exponentiation?)*
 
 Usually, number literals handled internally as a call to a function called `#` with a single parameter, the literal itself as a string. However, if a number literal is followed immediately (i.e. with no whitespace in between) by a word token that does not contain any decimal digits, the function name is the concatenation of `#` and the suffix word, and the number literal is passed as a string. For example, `0x100000000LL` is interpreted as a call to a function called `*#LL` with one parameter, the string `'0x100000000'`.
 
