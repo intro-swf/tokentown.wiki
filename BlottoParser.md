@@ -37,7 +37,7 @@ Usually, string literals are handled by calling `.revive("''", text)` where `tex
 
 ### Tracts
 
-In Blotto, a **tract** is a generic structure of zero or more semicolon-separated sub-expressions, enclosed by `{`curly braces`}`. The name "tract" was chosen to mean a self-contained linear sequence, without implying (hopefully) any particular kind of semantics.
+In Blotto, a **tract** is a generic structure of zero or more semicolon-separated sub-expressions, enclosed by `{`curly braces`}`. The name "tract" was chosen to mean a self-contained linear sequence, without implying any particular kind of semantics for the structure.
 
 A tract is handled by calling `.revive("{}", values)` where `values` is an array of contained values, after they have themselves been revived. Similar to strings, you can prefix a tract with an optional name token which is concatenated with the `"{}"`.
 
