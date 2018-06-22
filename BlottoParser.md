@@ -7,27 +7,27 @@ Basic usage is as follows:
 
 # Blotto
 
-Blotto is a simple scripting language with undefined semantics. While there are fixed grammatical rules, all actual meaning is left to the host program. There are no statements in Blotto, only expressions, and there are no reserved keywords &mdash; so for example, to return a value, you would write something like `return(0)` instead of the more familiar `return 0`, and it would be up to the host program to determine that "return" means something special here instead of a call to a function with that name.
+Blotto is a simple scripting language with undefined semantics. While there are fixed grammatical rules, all actual meaning is left to the host program. There are no statements in Blotto, only expressions, and there are no reserved keywords &mdash; so for example, to return a value, you would write something like `return(0)` instead of the more familiar `return 0`, and it would be up to the host program to determine that "return" means something special here instead of a call to a function with that name. It does allow for chaining several expressions into one snippet by using a semicolon `;`, which arguably acts most like the [comma operator](https://en.wikipedia.org/wiki/Comma_operator) seen in C/C++ derived languages.
 
-It is not intended that you would write entire programs directly in Blotto &mdash; only short **snippets**, embedded in the context of a **JSON document** that defines the entire program. It does allow for chaining several expressions into one snippet by using a semicolon `;`, which arguably acts most like the [comma operator](https://en.wikipedia.org/wiki/Comma_operator) seen in C/C++ derived languages.
+It is not intended that you would write entire programs directly in Blotto &mdash; only short **snippets**, embedded in the context of a **JSON document** that defines the entire program.
 
 ## Values
 
 ### Named Values
 
-There are no special reserved words in Blotto.
-
-Blotto's idea of a **name** is a sequence of characters where all of the characters are one of the following:
-- a letter of the ASCII Latin alphabet, `A-Z` or `a-z`
-- a decimal digit `0-9`, **unless** this is the **first** character in the name
+Blotto's idea of a **name** is any sequence of one or more characters, each of which are among the following:
+- the letters of the ASCII Latin alphabet, `A-Z`/`a-z`
+- the decimal digits `0-9`, **unless** this is the **first** character in the name, in which case these are invalid
 - `_` `$`
 - the entire Unicode range above U+007F
 
+Named values are handled by calling `.revive("(name)", the_name)` where `the_name` is the name as a string.
+
 ### Number Literals
 
-Blotto supports the same kinds of number literals that JavaScript does &mdash; or more precisely, that ECMAScript 2015 in `'use strict'` mode does. This includes exponentiation with the `e`/`E` suffix, and hexadecimal/binary/octal with the `0x`/`0b`/`0o` prefixes, but does *not* include octal with a single `0` prefix. *(TODO: support C99-style hex fractions and `p`/`P` binary exponentiation?)*
+Blotto supports the same kinds of number literals that JavaScript does &mdash; or more precisely, that ECMAScript 2015 in `'use strict'` mode does. This includes exponentiation with the `e`/`E` suffix, and hexadecimal/binary/octal with `0x`/`0b`/`0o` prefixes respectively &mdash; but it does *not* allow octal with a `0` prefix/decimal with leading zeros. *(TODO: support C99-style hex fractions and `p`/`P` binary exponentiation?)*
 
-Usually, number literals handled internally as a call to a function called `#` with a single parameter, the literal itself as a string. However, if a number literal is followed immediately (i.e. with no whitespace in between) by a word token that does not contain any decimal digits, the function name is the concatenation of `#` and the suffix word, and the number literal is passed as a string. For example, `0x100000000LL` is interpreted as a call to a function called `*#LL` with one parameter, the string `'0x100000000'`.
+Usually, number literals are handled by calling `.revive("#", the_literal)` where `the_literal` is the literal as a string. If there was a unary negation `-` prefix before the literal, this is included in `the_literal`, with any whitespace in-between removed. If there was a `+` prefix to the number, this is removed but *not* included in `the_literal`. *(TODO: Is this against the intended spirit of semantic agnosticism?)* However, if a number literal is suffixed by a name token (other than `e`/`E`/`p`/`P`, which are reserved in this context), this suffix is concatenated onto the `"#"`. For example, `0x100000000LL` is handled as `.revive("#LL", "0x100000000")`.
 
 ### String Literals
 
