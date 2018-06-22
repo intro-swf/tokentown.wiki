@@ -7,7 +7,7 @@ Basic usage is as follows:
 
 # Blotto
 
-Blotto is a simple scripting language with undefined semantics. While there are fixed grammatical rules, all actual meaning is left to the host program. There are no statements in Blotto, only expressions, and there are no reserved keywords &mash; so for example, to return a value, you would write something like `return(0)` instead of the more familiar `return 0`, and it would be up to the host program to determine that "return" means something special here instead of a call to a function with that name.
+Blotto is a simple scripting language with undefined semantics. While there are fixed grammatical rules, all actual meaning is left to the host program. There are no statements in Blotto, only expressions, and there are no reserved keywords &mdash; so for example, to return a value, you would write something like `return(0)` instead of the more familiar `return 0`, and it would be up to the host program to determine that "return" means something special here instead of a call to a function with that name.
 
 It is not intended that you would write entire programs directly in Blotto &mdash; only short **snippets**, embedded in the context of a **JSON document** that defines the entire program. It does allow for chaining several expressions into one snippet by using a semicolon `;`, which arguably acts most like the [comma operator](https://en.wikipedia.org/wiki/Comma_operator) seen in C/C++ derived languages.
 
