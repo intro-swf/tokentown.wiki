@@ -52,6 +52,8 @@ Blotto supports all binary/unary **symbol-based** operators that are supported b
 
 Unary operators are handled by calling `.revive(operator+"@", operand)` where `operator` is the operator as a string and `operand` is the result of reviving the operand expression. Similarly, binary operators are handled by calling `.revive("@"+operator+"@", left_operand, right_operand)`.
 
+Note that there is no special handling for assignment operators, they are treated the same as any other kind of binary operator.
+
 #### Member Access
 
 Named member access like `a.b` is handled as `.revive("@.(name)", operand, name)` where `operand` is the previously-revived container expression and `name` is the member name as a string.
