@@ -1,4 +1,43 @@
-Blotto is a simple expression language. It has no built-in control structures and is not intended for writing entire programs &mdash; only short snippets, to be embedded in the context of a JSON document that defines the entire program. It does allow for chaining several expressions into one snippet by using a semicolon `;`, which arguably acts most like the [comma operator](https://en.wikipedia.org/wiki/Comma_operator) seen in C/C++ derived languages.
+**BlottoParser** is a helper class for reading a special language that was designed for this project called **Blotto**, building an **abstract syntax tree** structure as it goes.
+
+Basic usage is as follows:
+- instantiate a new **BlottoParser** object (no constructor arguments are necessary)
+- optional: override the `.revive()` method with your own, to customize how values are interpreted
+- call the `.parse()` method, passing in a string of Blotto code
+
+# Blotto
+
+Blotto is a simple scripting language with undefined semantics. While there are fixed grammatical rules, all actual meaning is left to the host program. There are no statements in Blotto, only expressions, and there are no reserved keywords &mash; so for example, to return a value, you would write something like `return(0)` instead of the more familiar `return 0`, and it would be up to the host program to determine that "return" means something special here instead of a call to a function with that name.
+
+It is not intended that you would write entire programs directly in Blotto &mdash; only short **snippets**, embedded in the context of a **JSON document** that defines the entire program. It does allow for chaining several expressions into one snippet by using a semicolon `;`, which arguably acts most like the [comma operator](https://en.wikipedia.org/wiki/Comma_operator) seen in C/C++ derived languages.
+
+## Values
+
+### Named Values
+
+There are no special reserved words in Blotto.
+
+Blotto's idea of a **name** is a sequence of characters where all of the characters are one of the following:
+- a letter of the ASCII Latin alphabet, `A-Z` or `a-z`
+- a decimal digit `0-9`, **unless** this is the **first** character in the name
+- `_` `$`
+- the entire Unicode range above U+007F
+
+### Number Literals
+
+Blotto supports the same number literals that are valid in JavaScript &mdash; or more precisely, ECMAScript 2015 with `'use strict'` mode on. This includes exponentiation with the `e`/`E` suffix, and hexadecimal/binary/octal with the `0x`/`0b`/`0o` prefixes, but does *not* include octal with a single `0` prefix. *(TODO: support C99-style hex fractions and `p`/`P` binary exponentiation?)*
+
+Usually, number literals handled internally as a call to a function called `#` with a single parameter, the literal itself as a string. However, if a number literal is followed immediately (i.e. with no whitespace in between) by a word token that does not contain any decimal digits, the function name is the concatenation of `#` and the suffix word, and the number literal is passed as a string. For example, `0x100000000LL` is interpreted as a call to a function called `*#LL` with one parameter, the string `'0x100000000'`.
+
+### String Literals
+
+In Blotto, a string literal must **always** be be enclosed in `'`single quotes`'`, never double quotes. Single quotes/apostrophes can be included in the text by using two in a row `''`. Otherwise, there are **no** invalid characters inside a Blotto string literal, including newline characters, control characters and so on. There is **no backslash escaping**, nor any other kind.
+
+If a word token is followed immediately (i.e. with no whitespace in between) by a string literal, then this is interpreted internally as a function call where the function name is the given word followed by two single quotes `''`. For example, `L'hello'` is transformed to a function call to a function named `L''` with one parameter, `'hello'`.
+
+## Operators
+
+Blotto supports all binary/unary **symbol-based** operators that are supported by ECMAScript 2015, with the same precedence rules. "Symbol-based" means this does not include keyword operators like `typeof` and `instanceof`, and binary/unary means it does not include the ternary operator `a ? b : c`. In addition, Blotto supports unary `*` and `&` as used in C for dereference and address-of.
 
 ## Placeholders
 
