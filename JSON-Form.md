@@ -44,7 +44,7 @@ Similarly, a Blotto tract that contains a single `!` character:
 ["tract = {!}", 1, 2, 3]
 ```
 
-...is expanded to include all the placeholder values, in this equivalent to:
+...is expanded to include all the placeholder values, in this case equivalent to:
 
 ```
 ["tract = {@, @, @}", 1, 2, 3]
