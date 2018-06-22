@@ -1,0 +1,23 @@
+The simplest JSON form is an array containing one element, a string, that is interpreted as a [[Blotto]] snippet:
+
+```
+["myfunc(1, 2, 3)"]
+```
+
+An array of arrays can be used to form a block:
+
+```
+[["myfunc_A(1, 2, 3)"], ["myfunc_B(4, 5, 6)"], ["myfunc_B(7, 8, 9)"]]
+```
+
+...and an empty array `[]` can be used for an empty block/no-op. This is the same as an empty snippet [""].
+
+A long snippet can be broken up into two or more strings by ending each piece of the snippet except the last one with the formfeed character, which in JSON can be written as `\f`. This works even in the middle of a string:
+
+```
+["text = 'This is an incredibly long string that would be \f",
+         "uncomfortable to have all on one line so it is split \f",
+         "into several chunks.'"]
+```
+
+Note that the formfeed character can still be embedded inside a terminated string, e.g. `["formfeed='\f'"]` &mdash; it is only when it is the final character in a snippet string that it has any special meaning.
