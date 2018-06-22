@@ -21,3 +21,19 @@ A long snippet can be broken up into two or more strings by ending each piece of
 ```
 
 Note that the formfeed character can still be embedded inside a terminated string, e.g. `["formfeed='\f'"]` &mdash; it only has special meaning when it's the final character in a snippet string.
+
+The at symbol `@` can be used as a placeholder for values that are supplied as array elements after the Blotto snippet. For example:
+
+```
+["@ + @", 10, 300]
+```
+
+...is equivalent to `["10 + 300"]`. Note that `true`, `false` and `null` are treated like any other named value by Blotto. Arrays are treated as subexpressions. Non-array objects are invalid content, reserved for future use.
+
+If `!` is used as a value suffix in the snippet, then this is expanded to a function call where all placeholder values are used as parameters. For example:
+
+```
+["myfunc!", 1, 2, 3]
+```
+
+...is equivalent to `["myfunc(@, @, @)", 1, 2, 3]`.
