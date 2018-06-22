@@ -46,9 +46,30 @@ For example, `A{1;2;3}` is handled as:
 bp.revive("A{}", [ bp.revive("#","1"), bp.revive("#","2"), bp.revive("#","3") ])
 ```
 
-## Operators
+### Operators
 
 Blotto supports all binary/unary **symbol-based** operators that are supported by ECMAScript 2015, with the same precedence and associativity rules. "Symbol-based" means this does not include keyword operators like `in` or `instanceof`, and binary/unary means it does not include the ternary operator `a ? b : c`. In addition, Blotto supports unary `*` and `&` operators, as used in C for "dereference" and "address-of" respectively.
+
+Unary operators are handled by calling `.revive(operator+"@", operand)` where `operator` is the operator as a string and `operand` is the result of reviving the operand expression. Similarly, binary operators are handled by calling `.revive("@"+operator+"@", left_operand, right_operand)`.
+
+#### Member Access
+
+Named member access like `a.b` is handled as `.revive("@.(name)", operand, name)` where `operand` is the previously-revived container expression and `name` is the member name as a string.
+
+Indexer access like `a[b]` is handled as `.revive("@[@]", container_operand, index_operand)`.
+
+#### Call Invocation
+
+A call operation like `myfunc(1,2,3)` is handled as `.revive("@()", func, args)` where `func` is the revived "function" object and `args` is an array of the revived argument values.
+
+Note that semicolon separators are not allowed directly in function parameters, but it works if you wrap that section in parentheses. For example, this is invalid:
+```
+func(a, b; c; d, e)
+```
+...but you could do:
+```
+func(a, (b; c; d), e)
+```
 
 ## Placeholders
 
