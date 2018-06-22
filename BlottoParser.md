@@ -37,7 +37,7 @@ Usually, string literals are handled by calling `.revive("''", text)` where `tex
 
 ## Operators
 
-Blotto supports all binary/unary **symbol-based** operators that are supported by ECMAScript 2015, with the same precedence rules. "Symbol-based" means this does not include keyword operators like `typeof` and `instanceof`, and binary/unary means it does not include the ternary operator `a ? b : c`. In addition, Blotto supports unary `*` and `&` as used in C for dereference and address-of.
+Blotto supports all binary/unary **symbol-based** operators that are supported by ECMAScript 2015, with the same precedence and associativity rules. "Symbol-based" means this does not include keyword operators like `in` or `instanceof`, and binary/unary means it does not include the ternary operator `a ? b : c`. In addition, Blotto supports unary `*` and `&` operators, as used in C for "dereference" and "address-of" respectively.
 
 ## Placeholders
 
