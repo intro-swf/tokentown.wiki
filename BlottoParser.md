@@ -31,9 +31,18 @@ Usually, number literals are handled by calling `.revive("#", the_literal)` wher
 
 ### String Literals
 
-In Blotto, a string literal must **always** be be enclosed in `'`single quotes`'`, never double quotes. Single quotes/apostrophes can be included in the text by using two in a row `''`. Otherwise, there are **no** invalid characters inside a Blotto string literal, including newline characters, control characters and so on, and there is no other kind of character escaping. (But remember that Blotto is intended to be used in the context of JSON strings, so in practice backslash escaping *is* still involved &mdash; just not at the Blotto language level.)
+In Blotto, a string literal must **always** be be enclosed in `'`single quotes`'`, never double quotes. Single quotes/apostrophes can be included in the text by using two in a row `''`. Otherwise, there are **no** invalid characters inside a Blotto string literal, including newline characters, control characters and so on, and there is no other kind of character escaping. (But remember: Blotto is intended to be used in the context of JSON strings, so in practice backslash-escaping *is* still involved &mdash; just not at the Blotto language level.)
 
 Usually, string literals are handled by calling `.revive("''", text)` where `text` is the content of the string. If a string literal is prefixed by a name token, then this is concatenated with the `"''"`. For example, `L'hello'` is handled as `.revive("L''", "hello")`.
+
+### Tracts
+
+In Blotto, a **tract** is a generic structure of zero or more semicolon-separated values, placed inside `{`curly braces`}`. The name "tract" was chosen to mean a self-contained linear sequence, without implying (hopefully) any particular kind of semantics.
+
+A tract is handled by calling `.revive("{}", values)` where `values` is an array of contained values, after they have themselves been revived. Similar to strings, you can prefix a tract with an optional name token which is concatenated with the `"{}"`. For example, `A{1;2;3}` is handled as:
+```
+bp.revive("A{}", [ bp.revive("#","1"), bp.revive("#","2"), bp.revive("#","3") ])
+```
 
 ## Operators
 
