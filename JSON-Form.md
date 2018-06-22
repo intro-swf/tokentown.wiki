@@ -12,7 +12,7 @@ An array of arrays can be used to form a block:
 
 ...and an empty array `[]` can be used for an empty block/no-op. Note that you can use the Blotto semicolon `;` to achieve the same result in a single snippet, e.g. `["myfunc_A(1, 2, 3); myfunc_B(4, 5, 6); myfunc_C(7, 8, 9)"]`.
 
-A long snippet can be broken up into two or more strings by ending each piece of the snippet except the last one with the formfeed character, which in JSON can be written as `\f`. This works even in the middle of a string:
+A long snippet can be broken up into two or more strings by ending each piece of the snippet except the last with the formfeed character, which in JSON can be written as `\f`. This works even in the middle of a string:
 
 ```
 ["text = 'This is an incredibly long string that would be \f",
