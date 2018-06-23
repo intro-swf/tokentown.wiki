@@ -15,10 +15,10 @@ It is not intended that you would write entire programs directly in Blotto &mdas
 
 ### Named Values
 
-Blotto's idea of a **name** is any sequence of one or more characters, each of which are among the following:
+Blotto's idea of a **name** is a sequence of one or more characters, each of which is among the following:
 - the letters of the ASCII Latin alphabet, `A-Z`/`a-z`
 - the decimal digits `0-9`, **unless** this is the **first** character in the name, in which case these are invalid
-- the symbols: `_` `$` `@`
+- these symbols: `_` `$` `@`
 - the entire Unicode range above U+007F
 
 Named values are handled by calling `.revive("(name)", the_name)` where `the_name` is the name as a string.
