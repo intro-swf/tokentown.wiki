@@ -50,7 +50,7 @@ bp.revive("A{}", [ bp.revive("#","1"), bp.revive("#","2"), bp.revive("#","3") ])
 
 Blotto supports the same set of **symbol-based** binary/unary operators as in JavaScript (ECMAScript 2015), with the same precedence and associativity rules. "Symbol-based" is specified here because this does *not* include the set of keyword-based operators, like `typeof` or `instanceof`. The ternary operator `a ? b : c` is also not supported.
 
-Blotto also supports some additional operators from other languages:
+But Blotto *does* also support some additional operators found in other languages:
 - from C: unary `*` (dereference) and unary `&` (address-of)
 - from Python: floor division `//` and the assignment form `//=`
 - from Lua: explicit string concatenation `..` (precedence: above binary shift, but below add/subtract)
