@@ -52,7 +52,7 @@ Blotto supports the same set of **symbol-based** binary/unary operators as in Ja
 
 Blotto also supports some additional operators from other languages:
 - from C: unary `*` (dereference) and unary `&` (address-of)
-- from Python: floor division `//` and assignment form `//=`
+- from Python: floor division `//` and the assignment form `//=`
 - from Lua: explicit string concatenation `..` (precedence: above binary shift, but below add/subtract)
 
 Unary operators are handled by calling `.revive(operator+"@", operand)` where `operator` is the operator as a string and `operand` is the result of reviving the operand expression. Similarly, binary operators are handled by calling `.revive("@"+operator+"@", left_operand, right_operand)`.
