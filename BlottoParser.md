@@ -45,7 +45,7 @@ bp.revive("A{}", "1;2;3")
 ```
 
 In fact, the contents of a scoop do not even technically have to be valid Blotto code, although most of the time that's what the host program will be expecting. The rules for what is strictly allowed inside a scoop block are as follows:
-- There must be an even number of `'` single quotes/apostrophes.
+- There **must** be an even number of `'` single quote/apostrophe characters.
 - Between each pair of apostrophes (i.e. when there are an odd number of them between the beginning of the scoop and the current character position), there are no invalid or special characters.
 - Otherwise:
   - The following control characters are not allowed (in regex form): `[\x00-\x08\x0B-\x0C\x0E-\x1F\x7F]`
