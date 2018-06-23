@@ -21,7 +21,7 @@ Blotto's idea of a **name** is a sequence of one or more characters, each of whi
 - these symbols: `_` `$` `@`
 - the entire Unicode range above U+007F
 
-Named values are handled by calling `.revive("(name)", the_name)` where `the_name` is the name as a string.
+If a named value is used as the prefix for a **string literal** or **scoop block**, or the suffix for a **number literal**, this has special handling described below in the corresponding section. Otherwise, named values are handled by calling `.revive("(name)", the_name)` where `the_name` is the name as a string.
 
 ### Number Literals
 
@@ -35,15 +35,13 @@ In Blotto, a string literal must **always** be be enclosed in `'`single quotes`'
 
 Usually, string literals are handled by calling `.revive("''", text)` where `text` is the content of the string. If a string literal is prefixed by a name token, then this is concatenated with the `"''"`. For example, `L'hello'` is handled as `.revive("L''", "hello")`.
 
-### Tracts
+### Scoop Blocks
 
-In Blotto, a **tract** is a generic structure of zero or more semicolon-separated sub-expressions, enclosed by `{`curly braces`}`. The name "tract" was chosen to mean a self-contained linear sequence, without implying any particular kind of semantics for the structure.
+In Blotto, a **scoop** is a generic structure of zero or more sub-expressions separated by semicolons, all enclosed in `{`curly braces`}` and always prefixed with a name token. Unlike with string literals, it is allowed to have whitespace after the prefix. A scoop is handled by calling `.revive(prefix+"{}", content)` where `content` is the Blotto code found inside the scoop, as a string.
 
-A tract is handled by calling `.revive("{}", values)` where `values` is an array of contained values, after they have themselves been revived. Similar to strings, you can prefix a tract with an optional name token which is concatenated with the `"{}"`.
-
-For example, `A{1;2;3}` is handled as:
+For example, `A {1;2;3}` is handled as:
 ```
-bp.revive("A{}", [ bp.revive("#","1"), bp.revive("#","2"), bp.revive("#","3") ])
+bp.revive("A{}", "1;2;3")
 ```
 
 ### Binary & Unary Operators
