@@ -49,7 +49,7 @@ In fact, the contents of a scoop do not even technically have to be valid Blotto
 - Between each pair of apostrophes (i.e. when there are an odd number of them between the beginning of the scoop and the current character position), there are no invalid or special characters.
 - Otherwise:
   - The following control characters are not allowed (in regex form): `[\x00-\x08\x0B-\x0C\x0E-\x1F\x7F]`
-  - Each `{` must match up to a `}` later. This allows for **scoop nesting**.
+  - Each `{` must match up to a `}` later, not counting the final `}` that closes the outer scoop. This allows for **scoop nesting**.
 
 ### Binary & Unary Operators
 
