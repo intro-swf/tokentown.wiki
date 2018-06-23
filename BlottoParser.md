@@ -37,7 +37,7 @@ Usually, string literals are handled by calling `.revive("''", text)` where `tex
 
 ### Scoop Blocks
 
-In Blotto, a **scoop** is a generic structure of zero or more sub-expressions separated by semicolons, all enclosed in `{`curly braces`}` and always prefixed with a name token. Unlike with string literals, it is allowed to have whitespace after the prefix. A scoop is handled by calling `.revive(prefix+"{}", content)` where `content` is the Blotto code found inside the scoop, as a string.
+In Blotto, a **scoop** is a generic structure of zero or more sub-expressions separated by semicolons, all enclosed in `{`curly braces`}` and always prefixed with a name token. Unlike a string literal, a scoop is allowed to have whitespace after its prefix. A scoop is handled by calling `.revive(prefix+"{}", content)` where `content` is the Blotto code found inside the scoop, as a string.
 
 For example, `A {1;2;3}` is handled as:
 ```
