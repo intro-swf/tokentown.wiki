@@ -56,7 +56,7 @@ The rules for what is strictly allowed between the curly braces of a scoop are:
   - Each `{` must match up to a `}` later, before the final `}` that closes the scoop. (This is to allow for **scoop nesting**.)
   - The following control characters are not allowed (in regex form): `[\x00-\x08\x0B-\x0C\x0E-\x1F\x7F]`
 
-Using more than one name token in a scoop block is really a form of syntax sugar. It is equivalent to having a scoop that encloses everything from the second name token encountered up to the final scoop in the scoop block. For example:
+Using more than one name token in a scoop block is another form of syntax sugar. It is equivalent to having a scoop that encloses everything from the second name token encountered up to the final scoop in the scoop block. For example:
 
 ```
 A { } { } B { } C { }
