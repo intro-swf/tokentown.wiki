@@ -52,13 +52,13 @@ The rules for what is strictly allowed between the curly braces of a scoop are:
 Using more than one name token in a scoop block is really a form of syntax sugar. It is equivalent to having a scoop that encloses everything from the second name token encountered up to the final scoop in the scoop block. For example:
 
 ```
-A { } B { } C { }
+A { } { } B { } C { }
 ```
 
 ...is handled as if it had been:
 
 ```
-A { } {B { } C { }}
+A { } { } {B { } C { }}
 ```
 
 Similarly, `A B C { }` is treated as `A {B C { }}`. So, despite appearances, a scoop block is always effectively one name token followed by one or more scoops.
