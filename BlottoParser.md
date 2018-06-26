@@ -63,7 +63,7 @@ A { } {B { } C { }}
 
 Similarly, `A B C { }` is treated as `A {B C { }}`.
 
-A scoop block is handled by calling `.revive()` where the first argument is the initial name token concatenated with `{}` for as many scoops in the block, and the following argument(s) are the contents of each of those scoops as strings.
+A scoop block is handled by calling `.revive()` where the first argument is the initial name token concatenated with `{}` for as many (top-level) scoops in the block, and the following argument(s) are the contents of each of those scoops as strings.
 
 So for example:
 
