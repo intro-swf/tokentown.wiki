@@ -47,7 +47,7 @@ In Blotto, a **scoop** is what a section enclosed in `{`curly braces`}` is calle
 - The second part must be a name token.
 - The third and final part must be a scoop.
 
-Internally, the infix form is treated the same as the prefix form, except the first scoop and the name token get swapped around. This is essentially syntax sugar for custom keyword-based binary operators &mdash; so for example, `{haystack} contains {needle}` is the same as `contains {haystack} {needle}`.
+Internally, the infix form is treated the same as the prefix form, except the first scoop and the name token get swapped around. This is mainly intended as syntax sugar for custom keyword-based binary operators &mdash; so for example, `{haystack} contains {needle}` is the same as `contains {haystack} {needle}`.
 
 The rules for what is strictly allowed between the curly braces of a scoop are:
 - There must be an even number of single quote/apostrophe `'` characters.
