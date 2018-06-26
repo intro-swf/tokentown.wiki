@@ -38,12 +38,12 @@ Usually, string literals are handled by calling `.revive("''", text)` where `tex
 ### Scoop Blocks
 
 In Blotto, a **scoop** is what a section enclosed in `{`curly braces`}` is called. But a scoop by itself is not valid Blotto code &mdash; instead, it must appear in the context of a **scoop block**, a section where:
-- The first part is a name token.
+- The first part must be a name token.
 - The initial name token is followed by a series of scoops and/or name tokens.
 - The final part must be a scoop.
 
 The rules for what is strictly allowed between the curly braces of a scoop are:
-- There **must** be an even number of single quote/apostrophe `'` characters.
+- There must be an even number of single quote/apostrophe `'` characters.
 - Between each pair of apostrophes (i.e. when there are an odd number of them between the beginning of the scoop and the current character position), there are no invalid or special characters.
 - Otherwise:
   - Each `{` must match up to a `}` later, before the final `}` that closes the scoop. (This is to allow for **scoop nesting**.)
