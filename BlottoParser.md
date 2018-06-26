@@ -61,11 +61,11 @@ A { } B { } C { }
 A { } {B { } C { }}
 ```
 
-Similarly, `A B C { }` is treated as `A {B C { }}`.
+Similarly, `A B C { }` is treated as `A {B C { }}`. So, effectively, a scoop block is really only ever one name token followed by a series of one or more scoops.
 
 A scoop block is handled by calling `.revive()` where the first argument is the initial name token concatenated with `{}` for as many (top-level) scoops in the block, and the following argument(s) are the contents of each of those scoops as strings.
 
-So for example:
+For example:
 
 ```
 A {1;2;3} {4;5;6}
