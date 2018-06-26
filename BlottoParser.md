@@ -37,7 +37,7 @@ Usually, string literals are handled by calling `.revive("''", text)` where `tex
 
 ### Scoop Blocks
 
-In Blotto, a **scoop** is a section enclosed in `{`curly braces`}`, and a **scoop block** is a section where:
+In Blotto, a **scoop** is a section enclosed in `{`curly braces`}`, but a scoop by itself is not a valid Blotto token. Instead it must appear in the context of a **scoop block**, a section where:
 - The first part is a name token.
 - The initial name token is followed by a series of scoops and/or name tokens.
 - The final part must be a scoop.
