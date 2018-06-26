@@ -37,10 +37,17 @@ Usually, string literals are handled by calling `.revive("''", text)` where `tex
 
 ### Scoop Blocks
 
-In Blotto, a **scoop** is what a section enclosed in `{`curly braces`}` is called. But a scoop by itself is not valid Blotto code &mdash; instead, it must appear in the context of a **scoop block**, a section where:
+In Blotto, a **scoop** is what a section enclosed in `{`curly braces`}` is called. But a scoop by itself is not valid Blotto code &mdash; instead, it must appear in the context of a **scoop block**. There are two forms of scoop block, the prefix form and the infix form. The prefix form is a section where:
 - The first part must be a name token.
 - The initial name token is followed by a series of scoops and/or name tokens.
 - The final part must be a scoop.
+
+...whereas in the infix form:
+- The first part must be a scoop.
+- The second part must be a name token.
+- The third and final part must be a scoop.
+
+Internally, the infix form is treated the same as the prefix form, where the first scoop and the name token have been swapped around. This is essentially syntax sugar for custom keyword-based binary operators &mdash; so for example, `{haystack} contains {needle}` is the same as `contains {haystack} {needle}`.
 
 The rules for what is strictly allowed between the curly braces of a scoop are:
 - There must be an even number of single quote/apostrophe `'` characters.
