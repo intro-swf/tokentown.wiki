@@ -37,7 +37,7 @@ Usually, string literals are handled by calling `.revive("''", text)` where `tex
 
 ### Scoop Blocks
 
-In Blotto, a **scoop** is what a section enclosed in `{`curly braces`}` is called. But a scoop by itself is not valid Blotto code &mdash; instead, it must appear in the context of a **scoop block**. There are two forms of scoop block, the prefix form and the infix form. The prefix form is a section where:
+In Blotto, a **scoop** is what a section enclosed in `{`curly braces`}` is called. But a scoop by itself is not valid Blotto code &mdash; instead, it must appear in the context of a **scoop block**. There are two forms of scoop block, the prefix form and the infix form. The prefix form is a piece of code where:
 - The first part must be a name token.
 - The initial name token is followed by a series of scoops and/or name tokens.
 - The final part must be a scoop.
