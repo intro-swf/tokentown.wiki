@@ -37,19 +37,40 @@ Usually, string literals are handled by calling `.revive("''", text)` where `tex
 
 ### Scoop Blocks
 
-In Blotto, a **scoop** is a generic structure of zero or more sub-expressions separated by semicolons, all enclosed in `{`curly braces`}` and always prefixed with a name token. Unlike a string literal, a scoop is allowed to have whitespace after its prefix. A scoop is handled by calling `.revive(prefix+"{}", content)` where `content` is the Blotto code found inside the scoop, as a string.
+In Blotto, a **scoop** is a section enclosed in `{`curly braces`}`, and a **scoop block** is a section where:
+- The first part is a name token.
+- The initial name token is followed by a series of scoops and/or name tokens.
+- The final part must be a scoop.
 
-For example, `A {1;2;3}` is handled as:
-```
-bp.revive("A{}", "1;2;3")
-```
-
-In fact, the contents of a scoop do not even technically have to be valid Blotto code, although most of the time that's what the host program will probably be expecting. The rules for what is strictly allowed inside a scoop block are as follows:
+The rules for what is strictly allowed between the curly braces of a scoop are:
 - There **must** be an even number of single quote/apostrophe `'` characters.
 - Between each pair of apostrophes (i.e. when there are an odd number of them between the beginning of the scoop and the current character position), there are no invalid or special characters.
 - Otherwise:
+  - Each `{` must match up to a `}` later, before the final `}` that closes the scoop. (This is to allow for **scoop nesting**.)
   - The following control characters are not allowed (in regex form): `[\x00-\x08\x0B-\x0C\x0E-\x1F\x7F]`
-  - Each `{` must match up to a `}` later, not counting the final `}` that closes the outer scoop. This allows for **scoop nesting**.
+
+Using more than one name token in a scoop block is really a form of syntax sugar. It is equivalent to having a scoop that encloses everything from the second name token encountered up to the final scoop in the scoop block. For example:
+
+```
+A { } B { } C { }
+```
+
+...is handled as if it had been:
+
+```
+A { } {B { } C { }}
+```
+
+Similarly, `A B C { }` is treated as `A {B C { }}`.
+
+A scoop block is handled by calling `.revive()` where the first argument is the initial name token concatenated with `{}` for as many scoops in the block, and the following argument(s) are the contents of each of those scoops as strings.
+
+So for example:
+
+```
+A {1;2;3} {4;5;6}
+```
+...is handled as `.revive('A{}{}', '1;2;3', '4;5;6')`.
 
 ### Binary & Unary Operators
 
